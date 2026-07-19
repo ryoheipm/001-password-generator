@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator | Project100 #001</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <p class="badge">Project100 #001</p>
+      <h1>Password Generator</h1>
+      <p class="subtitle">ブラウザだけで動くパスワード生成ツール</p>
+    </header>
+
+    <section class="card">
+      <div class="output-group">
+        <output id="password" class="password-display" for="length">生成ボタンを押してください</output>
+        <button type="button" id="copy-btn" class="btn btn-secondary" disabled aria-label="パスワードをコピー">
+          コピー
+        </button>
+      </div>
+
+      <div class="strength">
+        <div class="strength-bar" aria-hidden="true">
+          <div id="strength-fill" class="strength-fill"></div>
+        </div>
+        <p id="strength-label" class="strength-label">強度: —</p>
+      </div>
+
+      <div class="control">
+        <label for="length" class="control-label">
+          長さ: <span id="length-value">16</span> 文字
+        </label>
+        <input type="range" id="length" min="8" max="64" value="16">
+      </div>
+
+      <fieldset class="options">
+        <legend>文字種</legend>
+        <label class="checkbox">
+          <input type="checkbox" id="uppercase" checked>
+          <span>大文字 (A-Z)</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="lowercase" checked>
+          <span>小文字 (a-z)</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="numbers" checked>
+          <span>数字 (0-9)</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="symbols" checked>
+          <span>記号 (!@#$%...)</span>
+        </label>
+      </fieldset>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <button type="button" id="generate-btn" class="btn btn-primary">生成</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
